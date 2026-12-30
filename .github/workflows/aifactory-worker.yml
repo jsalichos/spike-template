@@ -1,0 +1,49 @@
+name: AIFactory worker
+
+on:
+  workflow_dispatch:
+    inputs:
+      role:
+        description: Agent role
+        required: true
+        type: choice
+        options: [tester, analyst, architect]
+      issue:
+        description: Issue number
+        required: true
+      ref:
+        description: Branch to check out
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+      - name: Run agent
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}
+          GH_TOKEN: ${{ github.token }}
+          ROLE: ${{ inputs.role }}
+          ISSUE: ${{ inputs.issue }}
+        run: |
+          copilot -p "Work on issue #$ISSUE in $GITHUB_REPOSITORY as your role. Post your verdict as an issue comment." \
+            --agent "$ROLE" --autopilot --output-format json | tee agent-output.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-output
+          path: agent-output.json

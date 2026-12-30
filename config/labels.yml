@@ -1,0 +1,127 @@
+# AIFactory label set: synced into every product repo by `factory init` / `factory labels sync`.
+# Project-specific `area:*` labels are added by the Architect, not here.
+# Colors: type=blue, state=yellow, role=purple, do=red, mode=teal, engine=grey, props=green/orange, flag=dark.
+
+type:
+  color: "1D76DB"
+  labels:
+    idea:  Project charter, root of the work tree
+    epic:  Large outcome; parent of tasks
+    task:  One PR worth of work
+    bug:   Defect; follows the task flow
+    spike: Research; produces a doc/ADR, no production code
+    chore: Maintenance; follows the task flow
+
+state:
+  color: "FBCA04"
+  labels:
+    # shared
+    new:               Just created
+    needs-info:        Waiting for answers from a human
+    needs-human:       Escalated; a human must decide the next step
+    done:              Finished
+    cancelled:         Stopped on purpose
+    merge-review:      Gate; waiting for merge approval
+    # task / bug / chore
+    refining:          Analyst is preparing the task (AC, areas, size, tests)
+    split:             Analyst is splitting the item into smaller sub-issues
+    tracking:          Parent of split sub-issues; done when they are
+    ready:             Meets Definition of Ready; waiting for the scheduler
+    tests-first:       Tester writing failing tests (mode:tdd)
+    in-progress:       Developer agent is implementing
+    testing:           Tester + CI + review running
+    fixing:            Developer agent is addressing feedback
+    # epic
+    draft:             Proposed by the Planner
+    plan-review:       Gate; human reviews the epic
+    breakdown:         Analyst is creating task sub-issues
+    breakdown-review:  Gate; human reviews the tasks
+    active:            Tasks are being built
+    accepting:         Epic-level acceptance testing
+    # idea / charter
+    specifying:        Analyst writing the PRD
+    spec-review:       Gate; PRD review
+    designing:         Architect choosing the stack and designing
+    design-review:     Gate; architecture review
+    planning:          Planner creating the epics
+    building:          Epics in progress
+
+role:
+  color: "5319E7"
+  labels:
+    analyst:   Next working step is done by the Analyst agent
+    architect: Next working step is done by the Architect agent
+    developer: Next working step is done by the Developer agent
+    tester:    Next working step is done by the Tester agent
+    human:     The factory never dispatches an agent; a human does the work
+
+do:
+  color: "D93F0B"
+  labels:
+    approve:  "One-shot: pass the current gate"
+    reject:   "One-shot: fail the gate, back to the previous working state"
+    retry:    "One-shot: re-run the current working state"
+    split:    "One-shot: Analyst splits this into smaller sub-issues"
+    skip:     "One-shot: skip the current working state (not with risk:high)"
+    escalate: "One-shot: next step of the escalation ladder"
+    explain:  "One-shot: Foreman explains the current status in the Factory log"
+    cancel:   "One-shot: cancel and unassign agents"
+
+mode:
+  color: "0E8A16"
+  labels:
+    pause:        Do not dispatch new work (inherited by children)
+    dry-run:      Foreman logs what it would do and does nothing
+    parallel:     Epic allows more than one running task
+    require-approval: Force human approval at every gate for this item (and its children)
+    auto-approve: Skip human gates (ignored with risk:high)
+    auto-merge:   Merge when all checks pass (ignored with risk:high)
+    tdd:          Tester writes failing tests before the Developer
+    no-review:    Skip the Copilot code review
+
+agent:
+  color: "BFD4F2"
+  labels:
+    copilot: Default engine (Copilot cloud agent / Copilot CLI)
+    claude:  Route to Claude, where the GitHub plan allows (future)
+    codex:   Route to Codex, where the GitHub plan allows (future)
+
+model:
+  color: "C5DEF5"
+  labels:
+    fast:     Cheaper model (mapped in aifactory.yml)
+    standard: Default model
+    premium:  Strongest model; used by escalation
+
+prio:
+  color: "B60205"
+  labels: { p0: Drop everything, p1: High, p2: Normal, p3: Low }
+
+size:
+  color: "C2E0C6"
+  labels: { xs: Under 1h, s: Half a day, m: About 1 day, l: Too big - split, xl: Far too big - split }
+
+risk:
+  color: "E99695"
+  labels:
+    low:  Safe to automate
+    high: Human review mandatory; no auto-merge or skip
+
+test:
+  color: "D4C5F9"
+  labels:
+    unit:        Unit tests required
+    integration: Integration tests required
+    e2e:         End-to-end tests required
+    manual:      Needs a manual check by a human
+    none:        No tests needed (give a reason in the issue)
+
+flag:
+  color: "333333"
+  labels:
+    blocked:        Has open blockers
+    stuck:          No activity for too long
+    conflict:       Waiting for an area lock
+    scope-drift:    PR touched files outside its areas
+    over-budget:    Budget limit reached
+    invalid-labels: Labels need fixing before processing
